@@ -1,3 +1,34 @@
+export interface UserModel {
+    id: number;
+    name: string;
+    email: string;
+    photo: string | null;
+    password?: string;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface LoginResponse {
+    token: string;
+    expires_in_seconds: number;
+}
+
+export interface ApiListResponse<T> {
+    rows: T[];
+    limit: number;
+    next: number | null;
+    count: number;
+}
+
+export interface ApiError {
+    error: string;
+}
+
+export interface UploadResponse {
+    image: string;
+}
+
+// Legacy types for compatibility
 export type InsertError = string;
 
 export type TodoModel = {
@@ -23,16 +54,6 @@ export type LoginApi = {
 export type UploadImageApi = {
     image: string;
 }
-
-export type UserModel = {
-    id: number;
-    name: string;
-    email: string;
-    photo: string | null;
-    password: string;
-    created_at: Date;
-    updated_at: Date;
-};
 
 export type ListApi<T> = {
     rows: T[];
